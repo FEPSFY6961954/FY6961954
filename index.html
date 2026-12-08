@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin, Lift and Downforce</title>
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #5b6673;
+    --paper: #fbfaf7;
+    --band: #1b2430;
+    --band-text: #f4f1ec;
+    --accent: #d2561c;
+    --rule: #d9d6cf;
+    --max: 44rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  header {
+    background: var(--band);
+    color: var(--band-text);
+    padding: 4rem 1.25rem 3rem;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; }
+  h1 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem;
+  }
+  .undertext {
+    font-size: 1.3rem;
+    line-height: 1.45;
+    margin: 0 0 2rem;
+    max-width: 34rem;
+  }
+  .meta { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 0.95rem; margin: 0; color: #c9c5bd; }
+  #timestamp { margin-top: 1rem; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 0.95rem; color: #c9c5bd; }
+  main { padding: 0 1.25rem 4rem; }
+  section { max-width: var(--max); margin: 3rem auto 0; }
+  h2 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.6rem;
+    margin: 0 0 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 3px solid var(--accent);
+  }
+  h3 { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 1.15rem; margin: 2rem 0 0.25rem; }
+  nav ul { padding-left: 1.25rem; margin: 0; }
+  nav li { margin: 0.25rem 0; }
+  .note {
+    background: #f1ede4;
+    border-left: 4px solid var(--accent);
+    padding: 0.6rem 1rem;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  figure { margin: 2rem 0; }
+  figcaption { font-size: 0.95rem; color: var(--muted); margin-top: 0.5rem; }
+  .figure-box {
+    border: 2px dashed var(--rule);
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  ol.refs { padding-left: 1.25rem; }
+  ol.refs li { margin-bottom: 0.75rem; }
+  footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2rem 1rem; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Spin, Lift and Downforce</h1>
+    <p class="undertext">What a backspinning basketball can teach us about F1 aerodynamics</p>
+    <p class="meta">[Your name] &middot; ENG0018 Computer Laboratory Module &middot; Conference Project</p>
+
+    <!-- TIMESTAMP (REQUIRED): paste the exact code from lab worksheet H3 inside this div. -->
+    <div id="timestamp"></div>
+  </div>
+</header>
+
+<main>
+
+  <section id="contents">
+    <nav aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#article">Main article</a>
+          <ul>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#circulation">Circulation and pressure</a></li>
+            <li><a href="#wings">From wings to F1 downforce</a></li>
+            <li><a href="#limits">Where the analogy breaks down</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+          </ul>
+        </li>
+        <li><a href="#presentation">Presentation</a></li>
+        <li><a href="#references">Reference list</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <p class="note">Standalone summary of all key points. 150 words maximum. Not counted in the 800-1000 words.</p>
+    <p>[Write your abstract here.]</p>
+  </section>
+
+  <section id="article">
+    <h2>Main article</h2>
+    <p class="note">800-1000 words in total, including figures, tables, in-text citations and sub-headings. Excludes the abstract and reference list. Subheadings below are suggestions; rename them freely, and update the contents list to match.</p>
+
+    <h3 id="intro">Introduction</h3>
+    <p>[Hook with the basketball, then state your argument.]</p>
+
+    <h3 id="circulation">Circulation and pressure</h3>
+    <p>[Explain the Magnus effect and how spin creates a pressure difference.]</p>
+
+    <figure id="figure1">
+      <div class="figure-box">[Figure 1 goes here: airflow around a backspinning ball and an inverted wing]</div>
+      <figcaption>Figure 1: [Caption. Cite the source of any data or concept the figure is based on.]</figcaption>
+    </figure>
+
+    <h3 id="wings">From wings to F1 downforce</h3>
+    <p>[Show how an inverted wing does the same job, and why downforce matters for cornering.]</p>
+
+    <h3 id="limits">Where the analogy breaks down</h3>
+    <p>[Differences in speed, size and ground effect.]</p>
+
+    <h3 id="conclusion">Conclusion</h3>
+    <p>[Wrap up.]</p>
+
+    <!--
+      CITATION PATTERN (required by the brief):
+      In-text citation links down to the reference list entry:
+        <a href="#ref-surname2024">(Surname, 2024)</a>
+    -->
+  </section>
+
+  <section id="presentation">
+    <h2>Presentation</h2>
+    <p class="note">Maximum 5 slides and 5 minutes of audio. Follow worksheet H4 to embed your slides and audio here. You may need to compress the file.</p>
+    <div class="figure-box">[Embedded presentation goes here]</div>
+  </section>
+
+  <section id="references">
+    <h2>Reference list</h2>
+    <p class="note">Minimum 4 sources, Harvard style, at least one peer-reviewed journal article. Each entry should link to the full text of the source, and each in-text citation should link to its entry here.</p>
+    <ol class="refs">
+      <li id="ref-example">
+        [Surname, Initial. (Year) 'Title', <em>Journal</em>, volume(issue), pages. Available at: <a href="#">link to full text</a> (Accessed: date).]
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  [Your name] &middot; University of Surrey &middot; ENG0018
+</footer>
+
+</body>
+</html>
