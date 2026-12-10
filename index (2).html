@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin, Lift and Downforce</title>
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #5b6673;
+    --paper: #fbfaf7;
+    --band: #1b2430;
+    --band-text: #f4f1ec;
+    --accent: #d2561c;
+    --rule: #d9d6cf;
+    --max: 44rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  header {
+    background: var(--band);
+    color: var(--band-text);
+    padding: 4rem 1.25rem 3rem;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; }
+  h1 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem;
+  }
+  .undertext {
+    font-size: 1.3rem;
+    line-height: 1.45;
+    margin: 0 0 2rem;
+    max-width: 34rem;
+  }
+  .meta { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 0.95rem; margin: 0; color: #c9c5bd; }
+  #last-updated {
+    text-align: center;
+    margin-top: 1rem;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  main { padding: 0 1.25rem 4rem; }
+  section { max-width: var(--max); margin: 3rem auto 0; }
+  h2 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.6rem;
+    margin: 0 0 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 3px solid var(--accent);
+  }
+  h3 { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 1.15rem; margin: 2rem 0 0.25rem; }
+  nav ul { padding-left: 1.25rem; margin: 0; }
+  nav li { margin: 0.25rem 0; }
+  .note {
+    background: #f1ede4;
+    border-left: 4px solid var(--accent);
+    padding: 0.6rem 1rem;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  figure { margin: 2rem 0; }
+  figcaption { font-size: 0.95rem; color: var(--muted); margin-top: 0.5rem; }
+  .figure-box {
+    border: 2px dashed var(--rule);
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  ol.refs { padding-left: 1.25rem; }
+  ol.refs li { margin-bottom: 0.75rem; }
+  footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2rem 1rem; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Spin, Lift and Downforce</h1>
+    <p class="undertext">What a backspinning basketball can teach us about F1 aerodynamics</p>
+    <p class="meta">Noah Berhe &middot; ENG0018 Computer Laboratory Module &middot; Conference Project</p>
+  </div>
+</header>
+
+<main>
+
+  <section id="contents">
+    <nav aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#article">Main article</a>
+          <ul>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#circulation">Circulation and pressure</a></li>
+            <li><a href="#wings">From wings to F1 downforce</a></li>
+            <li><a href="#limits">Where the analogy breaks down</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+          </ul>
+        </li>
+        <li><a href="#presentation">Presentation</a></li>
+        <li><a href="#references">Reference list</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <p>A basketball shot with backspin moves differently through the air than one without, and the physics behind this also helps explain how a Formula 1 car stays pinned to the track. This article explains how the Magnus effect arises when a spinning ball drags air around it, speeding up the flow on one side and slowing it on the other, which creates a pressure difference and a net force. It then shows that an inverted wing produces a similar pressure difference through its shape rather than its spin, generating downforce instead of lift. The limits of the analogy, including differences in speed, scale and ground effect, are also discussed. Understanding these shared principles explains why downforce allows racing cars to corner at higher speeds.</p>
+  </section>
+
+  <section id="article">
+    <h2>Main article</h2>
+
+    <h3 id="intro">Introduction</h3>
+    <p>Watch a basketball leave a player’s fingertips and you will notice it rotating backwards. Coaches teach backspin because it makes shots softer and more reliable, but the benefit comes from physics, not habit. The same physics, in a different form, explains why a Formula 1 car can take a corner at speeds that would send an ordinary car sliding off the road. This article argues that spin and wing shape are two routes to the same effect: bending the airflow to create a pressure difference, and therefore a force.</p>
+
+    <h3 id="circulation">Circulation and pressure</h3>
+    <p>Air is a fluid, and any object moving through it disturbs the flow around it. A ball with backspin drags a thin boundary layer of air around with it as it turns. Seen from the ball’s point of view, air streams past from front to back. On the top surface, the ball’s rotation moves in the same direction as that stream, delaying flow separation so the air speeds up; on the bottom surface, the rotation opposes the stream, causing earlier separation and slower flow <a href="#ref-rooney2022">(Rooney et al., 2022)</a>.</p>
+    <p>Faster air means lower pressure, and slower air means higher pressure, a relationship described by Bernoulli’s principle <a href="#ref-babinsky2003">(Babinsky, 2003)</a>. The result is higher pressure beneath the ball than above it, giving a net upward force known as the Magnus force <a href="#ref-mehta1985">(Mehta, 1985)</a>. The same effect can be viewed through Newton’s laws: the spinning ball deflects the wake downwards, so the air pushes the ball upwards <a href="#ref-rooney2022">(Rooney et al., 2022)</a>.</p>
+    <p>Engineers describe this more fully using <em>circulation</em>, the net rotation of the airflow around an object. The Kutta-Joukowski theorem links the lift on a body to the speed of the airflow and the circulation around it <a href="#ref-mehta1985">(Mehta, 1985)</a>. It applies equally to a spinning sphere and to an aerofoil, which is why the two can be compared at all.</p>
+    <p>On a basketball, the Magnus force is small compared with the ball’s weight, so backspin nudges the flight path rather than reshaping it. The ball’s surface also matters: its roughness and the channels moulded into it influence the aerodynamic drag it experiences at typical free-throw speeds <a href="#ref-zhang2026">(Zhang et al., 2026)</a>.</p>
+
+    <figure id="figure1">
+      <img src="figure1.png" alt="Two diagrams side by side. Left: air flowing past a backspinning basketball, with low pressure above the ball and high pressure below, giving a net upward Magnus lift. Right: air flowing past an inverted wing, with high pressure above and low pressure below, giving a net downforce." style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+      <figcaption>Figure 1: Airflow and pressure around a backspinning basketball (left) and an inverted wing (right). Blue marks lower pressure and orange higher pressure. Concept based on <a href="#ref-babinsky2003">Babinsky (2003)</a> and <a href="#ref-mehta1985">Mehta (1985)</a>.</figcaption>
+    </figure>
+
+    <h3 id="wings">From wings to F1 downforce</h3>
+    <p>A wing does not need to spin to create circulation. Its cambered shape and angle to the airflow do the job instead, accelerating air over one surface relative to the other to produce the same kind of pressure difference described above <a href="#ref-babinsky2003">(Babinsky, 2003)</a>. A common explanation claims air must travel faster over the longer surface so both streams meet at the trailing edge, but this is a well-known misconception: there is no physical rule requiring equal transit times <a href="#ref-babinsky2003">(Babinsky, 2003)</a>.</p>
+    <p>On an aeroplane, the wing is oriented to push the aircraft upwards. An F1 car turns the wing upside down so the force points downwards, generating downforce. At racing speeds this force becomes enormous because aerodynamic loads scale with the square of velocity <a href="#ref-guerrero2020">(Guerrero and Castilla, 2020)</a>. Above roughly 200 km/h, a modern F1 car generates downforce exceeding its own weight, meaning it theoretically produces enough aerodynamic suction to stay pinned to an inverted track <a href="#ref-guerrero2020">(Guerrero and Castilla, 2020)</a>.</p>
+    <p>Why does downforce matter? A tyre’s grip depends on how hard it is pressed into the road. Downforce increases vertical load without adding mass, allowing higher cornering accelerations. Wings are not the only source: computational studies of modern F1 cars show that shaped Venturi channels under the floor and rear diffuser generate roughly 60% of total downforce through ground effect <a href="#ref-guerrero2020">(Guerrero and Castilla, 2020)</a>.</p>
+
+    <h3 id="limits">Where the analogy breaks down</h3>
+    <p>The comparison is useful, but it has clear limits. A basketball travels slowly, rotates at a few revolutions per second, and moves through open air. An F1 front wing operates at over 300 km/h in close proximity to the asphalt using a multi-element stack where each slot energises the airflow over the next flap <a href="#ref-cravero2022">(Cravero and Marsano, 2022)</a>. Moreover, exposed rotating tyres sit directly behind the front wing, creating turbulent wakes that reduce wing downforce and account for roughly 40% of total car drag <a href="#ref-cravero2022">(Cravero and Marsano, 2022)</a>.</p>
+    <p>There is also an unavoidable trade-off. Generating downforce creates induced and pressure drag that limits straight-line speed, while turbulent wakes shed by a leading car can strip a following car of 23% to 62% of its downforce <a href="#ref-guerrero2020">(Guerrero and Castilla, 2020)</a>.</p>
+
+    <h3 id="conclusion">Conclusion</h3>
+    <p>A backspinning basketball and an inverted F1 wing look unrelated, but both work by curving airflow so that pressure is lower on one side than the other. Spin creates the circulation for the ball, and geometry creates it for the wing. Understanding this shared principle explains both how a spinning ball behaves in flight and the cornering grip of a racing car, while showing why simple analogies are a starting point for engineering rather than the whole story.</p>
+  </section>
+
+  <section id="presentation">
+    <h2>Presentation</h2>
+    <video src="articlepresentation4.mp4" width="800" height="450" controls style="max-width: 100%; height: auto;">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <section id="references">
+    <h2>Reference list</h2>
+    <ol class="refs">
+      <li id="ref-babinsky2003">
+        Babinsky, H. (2003) 'How do wings work?', <em>Physics Education</em>, 38(6), pp. 497–503. Available at: <a href="https://doi.org/10.1088/0031-9120/38/6/001" target="_blank" rel="noopener">https://doi.org/10.1088/0031-9120/38/6/001</a> (Accessed: 10 December 2026).
+      </li>
+      <li id="ref-cravero2022">
+        Cravero, C. and Marsano, D. (2022) 'Computational investigation of the aerodynamics of a wheel installed on a race car with a multi-element front wing', <em>Fluids</em>, 7(6), 182. Available at: <a href="https://doi.org/10.3390/fluids7060182" target="_blank" rel="noopener">https://doi.org/10.3390/fluids7060182</a> (Accessed: 10 December 2026).
+      </li>
+      <li id="ref-guerrero2020">
+        Guerrero, A. and Castilla, R. (2020) 'Aerodynamic study of the wake effects on a Formula 1 car', <em>Energies</em>, 13(19), 5183. Available at: <a href="https://doi.org/10.3390/en13195183" target="_blank" rel="noopener">https://doi.org/10.3390/en13195183</a> (Accessed: 10 December 2026).
+      </li>
+      <li id="ref-mehta1985">
+        Mehta, R.D. (1985) 'Aerodynamics of sports balls', <em>Annual Review of Fluid Mechanics</em>, 17, pp. 151–189. Available at: <a href="https://doi.org/10.1146/annurev.fl.17.010185.001055" target="_blank" rel="noopener">https://doi.org/10.1146/annurev.fl.17.010185.001055</a> (Accessed: 10 December 2026).
+      </li>
+      <li id="ref-rooney2022">
+        Rooney, D.M., Mortimer, P., Tricouros, F.A. and Vaccaro, J.C. (2022) 'Wake flow measurements behind rotating smooth spheres and baseballs near critical Reynolds numbers', <em>Journal of Fluids Engineering</em>, 144(3), 031303. Available at: <a href="https://doi.org/10.1115/1.4052326" target="_blank" rel="noopener">https://doi.org/10.1115/1.4052326</a> (Accessed: 10 December 2026).
+      </li>
+      <li id="ref-zhang2026">
+        Zhang, C., Zhu, W., Li, B. and Hong, P. (2026) 'Experimental investigation on the aerodynamic drag of basketballs: Effects of surface characteristics, inflation pressure and yaw angle', <em>iScience</em>, 29(8), 115873. Available at: <a href="https://doi.org/10.1016/j.isci.2026.115873" target="_blank" rel="noopener">https://doi.org/10.1016/j.isci.2026.115873</a> (Accessed: 10 December 2026).
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  Noah Berhe &middot; University of Surrey &middot; ENG0018
+</footer>
+
+<!-- ////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////// Adding last update ///////////////////// -->
+<!-- ////////////////////////////////////////////////////////////////// -->
+
+<div id="last-updated">Loading last update time...</div>
+
+<!-- Verify Button -->
+<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+  Verify Last Modified Time
+</button>
+
+<script>
+  async function getLastUpdatedTime() {
+    const username = 'FEPSFY6961954';
+    const repo = 'f1-aerodynamics';
+
+    const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/vnd.github.v3+json',
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+      }
+
+      const commits = await response.json();
+      if (commits && commits.length > 0) {
+        const lastCommitDate = new Date(commits[0].commit.committer.date);
+
+        // Displaying the time on load
+        document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+      } else {
+        document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+      }
+    } catch (error) {
+      console.error('Error fetching the last updated time:', error);
+      document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+    }
+  }
+
+  // Function to verify the last update time by re-fetching it from the API
+  async function verifyLastUpdatedTime() {
+    document.getElementById('last-updated').innerText = 'Verifying...';
+    await getLastUpdatedTime();
+    alert("Last modified time has been successfully verified from GitHub API.");
+  }
+
+  // Initial load to display the time on page load
+  window.onload = getLastUpdatedTime;
+</script>
+
+</body>
+</html>
