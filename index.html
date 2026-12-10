@@ -245,6 +245,37 @@
   // Initial load to display the time on page load
   window.onload = getLastUpdatedTime;
 </script>
+<!-- //////////////////////////////////////////////////////////////////////////////// -->
+<!-- ////////////////////////////// Word count function ////////////////////////////// -->
+<!-- //////////////////////////////////////////////////////////////////////////////// -->
 
+<!-- Placeholder for total word count -->
+<p id="totalWordCount"></p>
+<hr>
+
+<script>
+  // Function to calculate the word count for a specified section
+  function displayWordCount(sectionId) {
+    // Get the text content from the specified section
+    const text = document.getElementById(sectionId).textContent;
+
+    // Split text into words based on spaces
+    const wordArray = text.trim().split(/\s+/);
+
+    // Return the word count
+    return wordArray.length;
+  }
+
+  // Function to calculate and display the word count of the main article
+  function displayTotalWordCount() {
+    const totalWordCount = displayWordCount("article");
+
+    // Display the total word count
+    document.getElementById("totalWordCount").innerText = "Total Word Count: " + totalWordCount;
+  }
+
+  // Run once the page has loaded
+  displayTotalWordCount();
+</script>
 </body>
 </html>
